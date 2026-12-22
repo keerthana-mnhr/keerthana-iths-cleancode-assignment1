@@ -1,10 +1,23 @@
 using CrmApp;
-using CrmApp.Components.Pages;
 
 namespace CrmApp.Tests;
 
+[Collection("Store")]
     public class CharacterisationTest
 {
+    private readonly CrmService _service = new();
+
+    public CharacterisationTest()
+    {
+        Store.Customers = new List<Customer>
+        {
+            new Customer {Id = 1, Name="Nilan", Email="nilan@test.com"},
+            new Customer {Id = 2, Name="Seyon", Email= "seyon@test.com"}
+        };
+        
+    }
+
+
 
     //[Fact]
     //public void CustomerId10_missing_while_navigating_to_next_page()
@@ -16,23 +29,25 @@ namespace CrmApp.Tests;
     [Fact]
     public void DeletingCustomer_DoesNotDeleteItsNotes()
     {
-        var service = new CrmService();
-        Store.Customers = new List<Customer>
-        {
-            new Customer {Id = 1, Name="Nilan"},
-            new Customer {Id = 2, Name="Seyon"}
-        };
-
+       
+       
         Store.Notes = new List<Note>
         {
             new Note { Id =1,CustomerId=1, Text="Meeting"}
         };
 
-        service.Delete(1);
+        _service.Delete(1);
 
-        Assert.Null(service.GetById(1));
-        Assert.Contains(service.GetNotes(), n => n.CustomerId == 1);
+        Assert.Null(_service.GetById(1));
+        Assert.Contains(_service.GetNotes(), n => n.CustomerId == 1);
     }
 
+    [Fact]
+    public void SavingDuplicateMailId_throwsException()
+    {
+        
+
+        Assert.Throws<InvalidOperationException>(() => _service.Add(new Customer { Name = "Nyra", Email = "nilan@test.com" }));
+    }
     }
 
