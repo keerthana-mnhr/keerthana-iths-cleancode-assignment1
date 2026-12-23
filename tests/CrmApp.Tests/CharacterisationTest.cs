@@ -1,4 +1,4 @@
-using CrmApp;
+using CrmApp.Services;
 
 namespace CrmApp.Tests;
 
@@ -6,6 +6,7 @@ namespace CrmApp.Tests;
     public class CharacterisationTest
 {
     private readonly CrmService _service = new();
+    private readonly NotesService _notesService = new();
 
     public CharacterisationTest()
     {
@@ -39,7 +40,7 @@ namespace CrmApp.Tests;
         _service.Delete(1);
 
         Assert.Null(_service.GetById(1));
-        Assert.Contains(_service.GetNotes(), n => n.CustomerId == 1);
+        Assert.Contains(_notesService.GetNotes(), n => n.CustomerId == 1);
     }
 
     [Fact]
